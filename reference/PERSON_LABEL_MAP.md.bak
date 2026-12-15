@@ -1,0 +1,128 @@
+# Nomenclature Map
+
+Stable external contract for person labels. Used by the engine, by
+`VerifiedOverride.person_pair` (DB), by the UX, and by golden-test rows
+extracted from the unit markdown.
+
+Sources: textbook p.3 (free + bound pronoun taxonomy), pp.4/6/7/8
+(chart row labels). Any label not traceable to a page is marked
+`TODO: verify with fluent speaker` and indexed in QUESTIONS_FOR_PROF.md.
+
+See GLOSSARY.md for plain-English definitions of every term used here.
+
+## The five axes
+
+Mohawk person-prefixes vary along five axes. Which axes are active
+depends on person:
+
+| person | number      | gender      | clusivity | animacy         | definiteness |
+|--------|-------------|-------------|-----------|-----------------|--------------|
+| 1      | sg, du, pl  | —           | du, pl    | —               | —            |
+| 2      | sg, du, pl  | —           | —         | —               | —            |
+| 3      | sg, du, pl  | du, pl only | —         | sg only         | sg only      |
+
+Consequences:
+- 1sg has no clusivity distinction; only 1du and 1pl do.
+- 2nd person has no gender distinction at any number.
+- 3sg has gender (m / f) but no m/f/mf trichotomy; the mixed category
+  appears only at 3du and 3pl.
+- 3sg has animacy (animate person vs. inanimate thing — animals are
+  inanimate, per user instruction).
+- 3 indefinite (`s.o.`) is animate, person 3, number unspecified.
+
+## Canonical labels (engine)
+
+Singular
+  1sg
+  2sg
+  3sg.m           (he)
+  3sg.f           (she)
+  3sg.anim        (person-as-"it"; rare; see aónha TODO below)
+  3sg.inan        (it — animals and non-living things; default inanimate)
+  3sg.indef       (s.o., animate indefinite)
+
+Dual
+  1du.in          (you & I)
+  1du.ex          (s.o. & I)
+  2du             (you two)
+  3du.m           (those two, male)        — p.4 "two Ms"
+  3du.f           (those two, female)      — p.4 "two Fs"
+  3du.mf          (those two, one of each) — p.4 "M&F"
+
+Plural
+  1pl.in          (you all & I)
+  1pl.ex          (they & I)
+  2pl             (you all / all of you)
+  3pl.m           (they Ms)
+  3pl.f           (they Fs)
+  3pl.mf          (they Ms & Fs)
+
+Direction pair (transitive forms)
+  <subj>→<obj>, e.g. 1sg→2sg, 3sg.f→1pl.ex, 3pl.m→3pl.f
+
+## Chart-dependent conflation (the trap)
+
+The book collapses several categories on certain charts. The engine
+keeps them distinct internally; the chart supplies a cell key that may
+map to more than one canonical label.
+
+  p.4 top   "two Ms / M&F"      → 3du.m and 3du.mf share a cell
+  p.4 top   "they Ms / Ms&Fs"   → 3pl.m and 3pl.mf share a cell
+  p.6, p.7  "two Ms"            → 3du.m  (third person)
+  p.8       "they (Ms/Ms&Fs)"   → 3pl.m and 3pl.mf share a cell
+
+RULE: the canonical label ALWAYS keeps categories distinct. The chart's
+collapsed label is a CELL KEY, not a canonical label.
+`resolve(label, chart)` returns the SET of canonical labels the chart
+conflates; cell lookup uses the chart's own key.
+
+Consequence for VerifiedOverride: `3pl.mf→3pl.f` and `3pl.m→3pl.f` are
+distinct rows even if they currently resolve to the same chart cell.
+If a future chart distinguishes them, both remain correct.
+
+## The "two Ms" trap on p.4
+
+Status: RESOLVED as third-person dual (3du.m / 3du.mf), user-confirmed;
+prof confirmation pending (see QUESTIONS_FOR_PROF Q-004).
+
+The label `two Ms / M&F` on p.4's top grid could in principle mean
+either "you two (m / m-f)" — second person — or "those two (m / m-f)"
+— third person. It is resolved as THIRD PERSON because:
+- p.4 is the parent chart of pp.6–7, which use the same label
+  unambiguously for third person.
+- p.4 has a separate `you two` row for second-person dual.
+- Any other reading would give p.4 two second-person-dual rows.
+
+## Aliases (handoff shorthand → canonical)
+
+  1sg    → 1sg
+  2sg    → 2sg
+  3m     → 3sg.m
+  3f     → 3sg.f
+  3i     → resolve by verb-object animacy; default 3sg.inan
+  3n     → 3sg.inan
+  1du.in → 1du.in
+  1du.ex → 1du.ex
+  ... (full alias table in nomenclature.py; every alias round-trips)
+
+## `aónha` TODO
+
+p.3 free pronouns distinguish:
+  né'e   "it" (living OR non-living — but per class, animals are
+                 inanimate, so this means "a living *person* treated
+                 as it" or "any non-living thing")
+  aónha  "it" (living ONLY)
+
+The engine folds `aónha` into `3sg.inan` for now. Whether `aónha`
+appears in verb-agreement positions (vs. only as a free pronoun) and
+whether it maps to a distinct bound prefix is unresolved.
+See QUESTIONS_FOR_PROF Q-001.
+
+## Open questions
+
+- 3pl.mf vs 3pl.m: keep distinct internally (yes, per user; no downside).
+- 3du.mf vs 3du.m: same.
+- 1sg has no clusivity; confirm engine never emits 1sg.in / 1sg.ex.
+- Direction-pair `3sg.inan → 1sg` (inanimate subject, animate object) is
+  the "it likes me" case from p.3 — Blue series.
+  Direction-pair `1sg → 3sg.inan` is "I like it" — Red series.

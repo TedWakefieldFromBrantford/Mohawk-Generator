@@ -1,0 +1,9 @@
+cat > ~/mohawk_generator/.gitignore <<'EOF'
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+instance/*.db
+instance/*.db-journal
+EOF

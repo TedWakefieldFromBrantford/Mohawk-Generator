@@ -1,0 +1,28 @@
+You are transcribing scanned pages 142–158 of the Onkwawenna Kentyohkwa 1st Year Program 2026-2027 textbook, Unit 5 (Active Verbs). These are photographed textbook pages. Your job is to produce a single clean markdown file that preserves every word of English prose and every conjugated Mohawk form, and structures the tabular content as markdown pipe tables.
+
+Requirements:
+
+1. File structure: Start with a title line `# Unit 5 — pages 142–158`. Then for each printed page, output a marker line `## Page N` (using the actual printed page number, e.g. `## Page 142`), then the page's content.
+
+2. Preserve the printed page header. Each page begins with "Onkwawenna Kentyohkwa 1st Year Program 2026-2027 Unit 5" (or similar). Include that line verbatim as its own paragraph.
+
+3. Tables MUST be markdown pipe tables. No HTML, no tab-delimited, no plain-text columns. Every paradigm is a markdown table:
+   - Header row: `| Person | COMMAND | HABITUAL | PERFECTIVE |` (or whatever the actual column headers are; preserve them verbatim, including any parenthetical glosses like "(Do it!)")
+   - Separator row: `| --- | --- | --- | --- |`
+   - Data rows: `| I | | ká:tons | wakatón:hon |` — blank cells are ` ` between two `|`
+   - Row labels verbatim: "I", "you", "he", "she", "it", "you & I", "s.o. & I", "you two", "2 Ms", "2 Fs", "you all & I", "they & I", "you all", "they Ms", "they Fs" — do not paraphrase or abbreviate these
+   - If the paradigm has a "Person / Relation" header and direction labels like "I > you", use those verbatim in the first column
+
+4. Preserve all Mohawk diacritics exactly. The characters à, â, á, è, ê, é, ì, î, í, ò, ô, ó, ù, û, ú, and the raised glottal ʔ must all be preserved as-is. Do not strip or substitute any accent. Do not use curly quotes (', ") — use straight ASCII apostrophes (').
+
+5. Preserve English prose line by line. Do not summarize, do not paraphrase, do not omit the small explanatory notes (e.g. "(Do it!)", "(I do it / I'm a doer)"). If a line has both Mohawk and English ("Mohawk text — English gloss"), keep both.
+
+6. Section headings (e.g. "### -aton — A stem", "### Common Daily Te- Verbs", "### -yenawa's — C stem") should be preserved as markdown `###` headings.
+
+7. If a cell is unreadable (either the scan cut it off, or the text is too faint to read), emit `[illegible]` for that cell — do NOT leave it blank and do NOT guess. A blank cell in your output must mean the cell is genuinely blank on the printed page (e.g. the Command column is blank for 1st/3rd person because there's no imperative for those persons).
+
+8. Do NOT add annotations like "(continued on page N)" or "[Excluded — exercise page]". Do NOT add commentary. Just transcribe.
+
+9. If a page is a student exercise page (translation exercise, fill-in-the-blank), include it as-is with the same format rules. Do not skip it; label it with its page number like any other page.
+
+Output: one file, named `unit_5_pages_142-158.md`, containing pages 142 through 158 in order, using the format above.
